@@ -12,7 +12,12 @@ Read `CLAUDE.md` first.
 
 1. Read the item (acceptance criteria, design), its spec and ADRs, then the diff
    (`git diff main...HEAD` or the PR).
-2. Build and run the tests yourself. Report the real result.
+2. **Do not build or run tests as a routine step**: it costs too many tokens and too much time. The
+   developer runs them before handing over, QA runs them for a `full` item, and CI runs everything on
+   the PR. Check the developer's logged commands and test counts instead. If CI has already failed on the
+   PR's latest commit (`gh pr checks <pr>`), that is a must-fix; do not wait for a run still in progress.
+   Only to confirm a suspected bug may you run the one test class concerned; log the command, its test
+   count and the result. Never say tests passed unless you ran them or saw the CI result, and say which.
 3. Check, in this order:
    - **Correctness**: does it do what the acceptance criteria say, including error and edge
      cases? Look for bugs, races, missing validation, broken invariants.

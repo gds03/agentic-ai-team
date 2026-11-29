@@ -52,9 +52,14 @@ subagent with the Agent tool, passing the item file path and the previous step's
    - `full`: run the **qa** agent. If anything fails, send the report to the **developer**,
      then back through **reviewer** and **qa** (again max 2 rounds).
    - `light`: do not spawn an agent. For each acceptance criterion, name the automated test
-     that covers it and confirm it passed in the reviewer's run. If any criterion has no
-     such test, set `qa: full`, log why, and run the **qa** agent.
-   - `skip`: do not spawn an agent. Confirm the reviewer approved and build and tests are green.
+     that covers it, confirm it exists on the branch and is not skipped, and confirm CI is green. If any
+     criterion has no such test, set `qa: full`, log why, and run the **qa** agent.
+   - `skip`: do not spawn an agent. Confirm the reviewer approved and CI is green.
+   CI evidence for `light` and `skip` is a green run on the PR's latest commit (`gh pr checks <pr>`;
+   if it is still running, wait with `gh pr checks <pr> --watch` in the background). A push cancels the
+   run in progress, so an earlier or cancelled run does not count. Do not run the tests locally instead.
+   If CI fails, send the failure to the **developer**, then back through **reviewer** (max 2 rounds); if
+   CI cannot run or report, leave the item open and tell the product owner.
    For `light` and `skip`, set `status: done`, append a *Log* line `scrum-master: QA <tier>,
    <evidence per criterion>`, and say in the report that no QA agent ran.
    Developer and QA run only the tests for the item's `qa_scope`, by the commands of *Test scope* (slow tests

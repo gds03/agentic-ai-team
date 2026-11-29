@@ -121,8 +121,8 @@ the reviewer may raise it (never lower it).
 
 | Tier | Use when | What happens in the `in-qa` step |
 |---|---|---|
-| `skip` | Docs, ADR, backlog or tooling changes; config tweaks; a change with no behaviour change | No QA. Reviewer approval plus a green build and tests closes the item. |
-| `light` | Small code change where every acceptance criterion is already covered by a named automated test | The orchestrator maps each criterion to its test and the reviewer's test run. No QA subagent. |
+| `skip` | Docs, ADR, backlog or tooling changes; config tweaks; a change with no behaviour change | No QA. Reviewer approval plus green CI closes the item. |
+| `light` | Small code change where every acceptance criterion is already covered by a named automated test | The orchestrator maps each criterion to its test and checks that CI is green. No QA subagent. |
 | `full` | New endpoint or page, DB schema or migration, auth, public API shape, kit/booking boundary, or any criterion with no automated test | The `qa` agent, as before. |
 
 Rules:
@@ -131,6 +131,9 @@ Rules:
   was changed in the PR without the reviewer noting why.
 - `BUG` items found by QA, and items touching auth, tenancy or money, are never below `light`.
 - Whoever closes a `skip` or `light` item logs the tier and the evidence per criterion in the *Log*.
+- Green CI means a passing run on the PR's latest commit. A push cancels the run in progress, so an earlier or
+  cancelled run does not count.
+- The reviewer does not routinely build or run tests; only the one test class concerned, to confirm a suspected bug.
 
 ## Test scope
 

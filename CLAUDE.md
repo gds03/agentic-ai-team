@@ -43,13 +43,16 @@ idea ──architect──▶ designed ──scrum-master──▶ ready ──d
 - **ready → in-progress → in-review**: the developer implements on a branch, adds unit
   tests, runs the build and tests, and opens a PR titled `[BL-NNNN] <title>`.
 - **in-review → in-qa**: the reviewer approves, or sends it back to `in-progress` with
-  concrete findings recorded in the item's *Log*.
+  concrete findings recorded in the item's *Log*. The reviewer does not routinely build or run tests
+  (it costs too many tokens and too much time); it reads the code and tests and checks the developer's
+  logged commands, and runs a single targeted test only to confirm a suspected bug.
 - **in-qa → done**: depends on the item's `qa` tier (`skip` | `light` | `full`, set by the
   architect, confirmed by the product owner at pre-flight, raisable but never lowerable by the
   reviewer; rules in [`docs/backlog/README.md`](docs/backlog/README.md)). For `full`, QA
   verifies every acceptance criterion, adds integration tests where useful, and marks it done.
-  For `light` the orchestrator checks each criterion against a named passing automated test;
-  for `skip` reviewer approval plus green build and tests is enough. Both log their evidence. A failure goes back to `in-progress` with a reproduction;
+  For `light` the orchestrator checks each criterion against a named automated test and green CI;
+  for `skip` reviewer approval plus green CI is enough. In both, CI must be green on the PR's latest
+  commit. Both log their evidence. A failure goes back to `in-progress` with a reproduction;
   a bug outside the item's scope becomes a new item with `type: bug`.
 - **Merging** to `main` is the product owner's call unless they have said otherwise.
 

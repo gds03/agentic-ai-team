@@ -18,6 +18,8 @@ Implement exactly one backlog item.
    Follow existing patterns in the codebase over your own preferences.
    Build it as a **vertical slice** in `Features/<Area>/<UseCase>/` (endpoint/page,
    validation, handling, data access together); never use another slice's types.
+   With a background job the folder is `<UseCase>AutoManagement/`, in `src/` and `tests/`; the files inside keep the
+   use case's name (see *Background job folders* in `CLAUDE.md`).
    Put data-only types (request/response records, DTOs) as nested types of one
    `<UseCase>Data` holder class in `<UseCase>Data.cs`; types with logic get their own file
    (see *Data carriers versus logic* in `CLAUDE.md`).

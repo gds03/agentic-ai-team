@@ -24,6 +24,8 @@ Read `CLAUDE.md` first.
    - **Design fit**: does it follow the spec, the contracts and accepted ADRs?
    - **Slice architecture**: new code lives in one `Features/<Area>/<UseCase>/` slice with
      its own tests; no layer-based folders, no reaching into another slice's types.
+     A slice with a background job is in `<UseCase>AutoManagement/` (tests too), and no other slice is
+     (*Background job folders* in `CLAUDE.md`); flag a miss.
    - **Data versus logic**: data-only types are nested in a `<UseCase>Data` holder (one file,
      no logic in it); anything with behaviour has its own file. Flag a `*Data` holder that
      contains logic, a logic class hidden inside a holder, and a file per DTO.

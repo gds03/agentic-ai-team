@@ -220,13 +220,26 @@ The product owner only has to say "continue" when the limit resets.
   A single path in a sentence is fine
   as inline code. Apply it to new work and to sections you touch anyway; do not backfill untouched
   files.
+- **Background job folders**: a use case that runs on its own (it has a background service or scheduled worker) is
+  one slice in `Features/<Area>/<UseCase>AutoManagement/`, with its tests mirrored. Only the folder (and so the
+  namespace) carries the suffix; the files inside keep the use case's name:
+  ```
+  Features/Reminders/
+  └─ SendDueRemindersAutoManagement/
+     ├─ SendDueRemindersBKService.cs
+     ├─ SendDueRemindersData.cs
+     └─ SendDueRemindersRegistration.cs
+  ```
+  A folder with the suffix and no background job is wrong too. The architect names planned folders this way in specs
+  and items; once the stack exists, an architecture test enforces both directions. Shared infrastructure services
+  outside the feature folders are not affected.
 - **Architecture**: the application is built as **vertical slices**. Each use case
   (e.g. book an appointment, send a reminder, create a tenant) is one slice in
   `Features/<Area>/<UseCase>/` that owns its endpoint or page, request/response types,
   validation, handling logic, data access and tests (mirrored under `tests/`). Do not
   organise code by technical layer (no project-wide Controllers/Services/Repositories
   folders). A slice never uses another slice's types; slices share only a small kernel
-  (contracts, DbContext, infrastructure) and their area's `Shared` folder. Backlog items are
+  (contracts, DbContext, infrastructure) and their area's `_Shared` folder. Backlog items are
   written and split **per slice**, so one item is normally one slice, and the kit/booking
   boundary below still applies. Record the exact folder rules in an ADR.
 - **Data carriers versus logic** (so a reader can see at once which classes own logic): types

@@ -25,6 +25,8 @@ implement without guessing, and that QA can verify.
    access, tests) in its own `Features/<Area>/<UseCase>/` folder. Name the slice folder in
    the item's *Design*. Do not create items per technical layer ("add repository",
    "add controllers").
+   A use case with a background job goes in `Features/<Area>/<UseCase>AutoManagement/`: name it so in specs and
+   items (see *Background job folders* in `CLAUDE.md`).
    For each class the item introduces, state its single responsibility in one line in the
    spec, whether it is an instance with injected dependencies or a plain value, and which
    real seam (if any) gets an interface; follow *Class design* in `CLAUDE.md`. Do not design

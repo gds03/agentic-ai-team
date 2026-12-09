@@ -283,8 +283,44 @@ Example:
  HAND-OFF           customer taps -> handled by the item that owns replies
 ```
 
+## What changes
+
+The product owner sees what an item reaches outside its own slice. Every item has a `## What changes` section,
+placed right after *How it works* and before *Acceptance criteria*:
+
+- **One table**, product words, no class names: *Where* (another feature, an area's `_Shared`, kernel contract,
+  database, specs/docs, screen), *Change* (`add`, `change`, `remove`), *What* (one short line), *Why* (the reason
+  this item needs it, in one line). One row per thing, not per file; paths stay in *Design*'s tree.
+- **A diagram** when three or more places change: the item in the middle, what it reaches around it, top to
+  bottom, about 10 lines of 80 columns.
+- **Own slice only**: when nothing outside the slice changes, one line, `Own slice only: <what it adds>`.
+- **Keep it true**: the architect writes it when designing; the developer edits it in the same PR when the PR
+  touches something not listed; the scrum master may draft it; the reviewer compares it with the PR's diff and
+  flags a touched feature or shared part that is missing or has no *Why*.
+- Differs from *How it works* (what happens at runtime) and *Design* (files and classes): this says what else
+  moves and why.
+
+Example:
+
+```
+ THIS ITEM   customer cancels a booking
+   |
+   +--> Reminders       change   cancelled bookings no longer get a reminder
+   +--> Booking shared  add      a "cancelled by" reason both slices read
+   +--> Database        add      one column for that reason
+   +--> Specs           change   the booking rules say who may cancel
+```
+
+| Where | Change | What | Why |
+|---|---|---|---|
+| Reminders | change | Skips a booking that was cancelled | A reminder for a cancelled booking is wrong |
+| Booking shared | add | A "cancelled by" reason | Both slices need the same meaning |
+| Database | add | One column for the reason | It must survive a restart |
+| Specs | change | The booking rules say who may cancel | The spec stays the truth |
+
 ## Sections
 
+- **What changes**: the table above. Right after *How it works*.
 - **Screens**: see above. Always the first section after the frontmatter.
 - **Goal**: why, from the user's point of view, followed by a **goal diagram**: a short text diagram in a
   code block (about 12 lines at most, 80 columns, product words, no class names) in three named steps

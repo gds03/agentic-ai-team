@@ -294,6 +294,18 @@ The product owner only has to say "continue" when the limit resets.
   An epic shows how its children's flows chain. Every item has one (ones on ideas are marked draft until designed).
   Format and example in [`docs/backlog/README.md`](docs/backlog/README.md)
   (*How it works*).
+- **What changes section** (so the product owner sees what an item touches outside its own slice, and why):
+  every backlog item has a `## What changes` section right after *How it works* and before *Acceptance
+  criteria*. It lists, in product words, each thing the item **adds, changes or removes** beyond its own new
+  code: other features' slices, shared parts (an area's `_Shared`, the kernel contracts, the database, the
+  specs), each with the **reason**. One table (area, add/change/remove, what in plain words, why) and, when
+  three or more places change, a short text diagram showing the item at the centre and what it reaches. Files
+  stay in *Design*'s tree; this section is the concept, not the paths. An item that touches nothing outside its
+  slice writes `Own slice only: <what it adds>`. The architect writes it and keeps it true, the developer updates
+  it in the same PR if the PR touches something not listed, the scrum master may draft it, and the reviewer
+  flags a touched feature or shared part that is missing or has no reason. Format and example in
+  [`docs/backlog/README.md`](docs/backlog/README.md) (*What changes*). Apply it to new and touched items; do not
+  backfill untouched ones.
 - **Key decisions diagram**: an epic, or an item whose *Design* lists four or more key decisions, adds a
   short text diagram after that list showing how the decisions fit together (layers, flow, or what each
   one protects against). Same format limits as the goal diagram (about 12 lines, 80 columns, plain text).

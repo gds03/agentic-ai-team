@@ -60,6 +60,19 @@ pr:
  HAND-OFF    <what happens next, and which item owns it>
 ```
 
+## What changes
+
+<!-- Required, right after How it works (docs/backlog/README.md, "What changes"): what this item adds, changes or
+     removes outside its own slice (other features, an area's _Shared, kernel contracts, database, specs), with why.
+     Or one line: "Own slice only: <what it adds>".
+
+| Where | Change | What | Why |
+|---|---|---|---|
+| <feature, _Shared, kernel, database, specs> | add / change / remove | <one short line> | <why this item needs it> |
+-->
+
+Own slice only: 
+
 ## Acceptance criteria
 
 1. 

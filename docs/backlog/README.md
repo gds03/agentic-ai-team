@@ -341,6 +341,9 @@ Example:
   item files, so every item gets it). The item's `## Log` section is rendered the same way by the
   viewer (a closed card, no change to the item file: keep writing it as a plain `## Log` heading). `/try` replaces the block on each run (it is regenerated from the
   criteria and Log, not append-only) and records that in the *Log*.
+  **Its first line says whether to test it now**: `**Worth testing now: yes.**` or `**Worth testing now: no, wait
+  for <item or epic>.**`, with the reason (what the owner can really see today, what only tests or later items
+  reach). Format in `.claude/commands/try.md` step 6.
   **Everything the owner types or pastes is written as its own inline code span**, with the real
   value: an email (`olivia@example.test`), a password, a name, a URL, a slug, a price, a token, a
   command or SQL line. Never "enter a password of 12 characters" without the value to copy, and never

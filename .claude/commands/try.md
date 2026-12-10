@@ -24,7 +24,9 @@ It works at any point once the item has a branch or PR (in review, in QA or done
    it) with the real values: logins and passwords, URLs, names, ids, prices, and what was created by
    SQL instead of the UI. A `/deliver` first version is written before anything exists, so it has no
    real logins, and the owner must never be left without one. The *Seeded data model* (step 6) belongs
-   to this exception: rebuild it from the live database, and add it if the saved script has none. Do not
+   to this exception: rebuild it from the live database, and add it if the saved script has none. So does
+   the *Worth testing now* verdict (step 6): add it if missing, and update it if the item's state changed
+   (a caller item is now done, say). Do not
    rewrite the steps and do not add a *Log* line. Still do steps 2-4 (launch, confirm routes)
    and 8. Regenerate (full steps 5-7, replacing the block) only with `--refresh`, or when the
    item's acceptance criteria or *Design* changed after the script was written (check `git log` on
@@ -61,6 +63,13 @@ It works at any point once the item has a branch or PR (in review, in QA or done
    runs them.
 6. **Give the test script.** Write it for a non-developer, from the acceptance criteria and the
    QA evidence, in this shape and nothing longer than it needs to be:
+   - **first, a verdict on whether to test it now**: one bold line, `**Worth testing now: yes.**` or
+     `**Worth testing now: no, wait for <item or epic>.**`, then a short reason in product words: what
+     the owner can really see today, what only automated tests or later items reach (an item with no
+     caller yet, whose behaviour is only reachable by faking rows in SQL, usually waits for the item or
+     epic that uses it), and whether anything the owner already uses could have broken. When the answer
+     is "wait", say what to check before merging instead (CI, a rebase) and which steps still take a
+     quick look if they are curious;
    - where to go (app URL, mail catcher URL) and the **Seeded data** list from step 5 (accounts,
      records that already exist); the owner creates nothing before the first step;
    - right after that list, the **Seeded data model** (below);

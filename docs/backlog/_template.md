@@ -86,6 +86,8 @@ Own slice only:
 <details>
 <summary>Manual test script (from /try)</summary>
 
+**Worth testing now: yes | no, wait for <item or epic>.** <why, in product words>
+
 ...
 
 </details>

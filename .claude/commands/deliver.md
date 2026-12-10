@@ -37,7 +37,8 @@ subagent with the Agent tool, passing the item file path and the previous step's
    step 5 starts, write the item's *Manual test script* block yourself, with no agent and without
    launching the app: follow `/try` steps 5 to 7 (`.claude/commands/try.md`) from the acceptance
    criteria, the *Log* and the spec, and save it into the item file after *Design*. Items with no UI or
-   runtime behaviour get the short "what to read" checklist instead. The *Seeded data* list of this
+   runtime behaviour get the short "what to read" checklist instead. Like every script, it opens with the
+   *Worth testing now* verdict of `/try` step 6 (test now, or wait for which item or epic, and why). The *Seeded data* list of this
    first version is not prose: it names each login with its password, and for everything the app's
    screens cannot create (staff hours, who does which service, add-ons, a calendar in link mode, expired
    or failed states) it holds the exact SQL or `curl` commands, marked "not run yet", so `/try` runs them

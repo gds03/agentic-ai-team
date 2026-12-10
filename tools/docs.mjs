@@ -528,18 +528,22 @@ function areaOf(ref){return index&&index.areas.find(a=>a.items.some(i=>i.ref===r
 // with box characters. A parent that is not in this area (an ADR's backlog item) becomes a group
 // heading; an item without a known parent is a root.
 function rowsOf(area){
-  const byId=new Map(area.items.filter(i=>i.id).map(i=>[i.id,i]));
+  // Two items can share an ID (parallel sessions took the same number). Children name their parent by ID
+  // only, so the epic wins: a bug or story that happens to share the ID must not take its children.
+  const isEpic=(i)=>i.kind==='EPIC'||/^BL-\d+-EPIC-/.test(i.file);
+  const byId=new Map();
+  for(const i of area.items)if(i.id&&(!byId.has(i.id)||(isEpic(i)&&!isEpic(byId.get(i.id)))))byId.set(i.id,i);
   const kids=new Map(),roots=[],groups=new Map(),seen=new Set(),rows=[];
   for(const i of area.items){
     const p=i.parent;
-    if(p&&p!==i.id&&byId.has(p)){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(i)}
+    if(p&&p!==i.id&&byId.has(p)){const o=byId.get(p);if(!kids.has(o))kids.set(o,[]);kids.get(o).push(i)}
     else if(p){if(!groups.has(p))groups.set(p,[]);groups.get(p).push(i)}
     else roots.push(i);
   }
   function walk(i,trail,last,depth){
     if(seen.has(i))return;
     seen.add(i);
-    const c=kids.get(i.id)||[];
+    const c=kids.get(i)||[];
     const at=rows.length;
     rows.push({item:i,depth,hasKids:c.length>0,count:0,prefix:depth?trail.join('')+(last?'└─ ':'├─ '):''});
     c.forEach((k,n)=>walk(k,depth?trail.concat(last?'   ':'│  '):[],n===c.length-1,depth+1));
@@ -549,7 +553,7 @@ function rowsOf(area){
   const list=(items)=>items.forEach(i=>walk(i,[],true,0));
   const everything=all();
   list(roots);
-  for(const [p,items] of groups){const owner=everything.find(i=>i.id===p);rows.push({group:p+(owner?' · '+owner.title:'')});list(items)}
+  for(const [p,items] of groups){const owner=everything.find(i=>i.id===p&&isEpic(i))||everything.find(i=>i.id===p);rows.push({group:p+(owner?' · '+owner.title:'')});list(items)}
   // members of a parent cycle are never reached from a root: still list them
   const left=area.items.filter(i=>!seen.has(i));
   if(left.length){rows.push({group:'Other'});list(left)}

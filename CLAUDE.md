@@ -298,12 +298,16 @@ The product owner only has to say "continue" when the limit resets.
   every backlog item has a `## What changes` section right after *How it works* and before *Acceptance
   criteria*. It lists, in product words, each thing the item **adds, changes or removes** beyond its own new
   code: other features' slices, shared parts (an area's `_Shared`, the kernel contracts, the database, the
-  specs), each with the **reason**. One table (area, add/change/remove, what in plain words, why) and, when
-  three or more places change, a short text diagram showing the item at the centre and what it reaches. Files
-  stay in *Design*'s tree; this section is the concept, not the paths. An item that touches nothing outside its
-  slice writes `Own slice only: <what it adds>`. The architect writes it and keeps it true, the developer updates
+  specs), each with the **reason**. One table (#, area, add/change/remove, what in plain words, why, needs) and,
+  when three or more places change, a short text diagram of the same rows. **Rows are in dependency order, top to
+  bottom**: a row comes after every row it needs (typically database, then kernel contracts, then an area's
+  `_Shared`, then the pages and jobs that use them, then specs and docs, then hand-overs to other items), and its
+  *Needs* column names those rows by number (`—` when none), so the product owner reads the order the parts
+  depend on each other. The diagram is a top-to-bottom chain in the same order, never a star, with no numbers
+  (numbers and *Needs* live in the table only). Files stay in *Design*'s tree; this section is the concept,
+  not the paths. An item that touches nothing outside its slice writes `Own slice only: <what it adds>`. The architect writes it and keeps it true, the developer updates
   it in the same PR if the PR touches something not listed, the scrum master may draft it, and the reviewer
-  flags a touched feature or shared part that is missing or has no reason. Format and example in
+  flags a touched feature or shared part that is missing, has no reason, or sits above a row it needs. Format and example in
   [`docs/backlog/README.md`](docs/backlog/README.md) (*What changes*). Apply it to new and touched items; do not
   backfill untouched ones.
 - **Key decisions diagram**: an epic, or an item whose *Design* lists four or more key decisions, adds a

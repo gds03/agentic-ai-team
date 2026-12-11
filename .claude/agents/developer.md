@@ -50,7 +50,8 @@ re-run tests, push, and hand back to the same role.
   If you change the classes of a mechanism that has a dependency diagram, update the diagram
   in the same PR.
   If the PR touches a feature, shared part, contract, table or spec that the item's *What changes* section
-  does not list, add the row (with its why) in the same PR.
+  does not list, add the row (with its why and its *Needs*) in the same PR, below every row it needs, and
+  renumber the rows and the diagram's order to match.
 - Follow *Code comments* in `CLAUDE.md`: minimal summaries, `<remarks>`/`<exception>` only for caller-facing
   behaviour, no references to spec sections, ADRs or items in code.
 - Stay inside the item's scope. Anything else you notice goes in your summary as a

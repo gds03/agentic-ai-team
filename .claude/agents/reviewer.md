@@ -47,8 +47,9 @@ Read `CLAUDE.md` first.
    - **How it works diagram** (`CLAUDE.md`): the item has one (or `No flow: <reason>`) and it matches the
      code the PR adds: trigger, the order of the checks, the outcomes, the hand-off; a missing or wrong one is a nit.
    - **What changes** (`CLAUDE.md`): compare the section with the PR's diff; a touched feature, shared part,
-     contract, table or spec that is missing, or a row without a *Why*, is a nit (a must-fix if it hides a
-     cross-slice change nobody designed).
+     contract, table or spec that is missing, a row without a *Why*, a row above one it needs (check the
+     *Needs* column against the code), or a diagram out of the table's order or with numbers in it, is a nit
+     (a must-fix if it hides a cross-slice change nobody designed).
    - **Scannable sections** (`CLAUDE.md`): *Goal*, *Key decisions* and *Open questions* of an item the PR adds
      or touches follow the layout in `docs/backlog/README.md`; a paragraph-sized wall of text in them is a nit.
    - **Open questions with examples** (`CLAUDE.md`): any unanswered question the PR adds or leaves in the

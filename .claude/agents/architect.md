@@ -47,7 +47,9 @@ implement without guessing, and that QA can verify.
    Write and keep true the item's *How it works diagram* (`CLAUDE.md`, format in
    `docs/backlog/README.md`): trigger, steps with outcomes, hand-off; `No flow: <reason>` when there is none.
    Write and keep true the item's *What changes* section (`CLAUDE.md`, format in `docs/backlog/README.md`): what
-   the item adds, changes or removes outside its own slice, each with why; `Own slice only: <what>` when none.
+   the item adds, changes or removes outside its own slice, each with why, rows in dependency order (a row after
+   every row it needs, named in its *Needs* column; the diagram follows the same order with no numbers);
+   `Own slice only: <what>` when none.
    When an epic or item lists four or more key decisions, add a *Key decisions diagram*
    (`CLAUDE.md`) after the list; skip it when it would only restate a sentence.
    Commit (subject `architect: BL-NNNN: ...`) and push after each deliverable (the spec, each ADR, each split item) and append a

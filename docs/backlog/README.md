@@ -288,15 +288,21 @@ Example:
 The product owner sees what an item reaches outside its own slice. Every item has a `## What changes` section,
 placed right after *How it works* and before *Acceptance criteria*:
 
-- **One table**, product words, no class names: *Where* (another feature, an area's `_Shared`, kernel contract,
-  database, specs/docs, screen), *Change* (`add`, `change`, `remove`), *What* (one short line), *Why* (the reason
-  this item needs it, in one line). One row per thing, not per file; paths stay in *Design*'s tree.
-- **A diagram** when three or more places change: the item in the middle, what it reaches around it, top to
-  bottom, about 10 lines of 80 columns.
+- **One table**, product words, no class names: *#* (row number), *Where* (another feature, an area's `_Shared`,
+  kernel contract, database, specs/docs, screen), *Change* (`add`, `change`, `remove`), *What* (one short line),
+  *Why* (the reason this item needs it, in one line), *Needs* (the numbers of the rows it depends on, `—` when
+  none). One row per thing, not per file; paths stay in *Design*'s tree.
+- **Dependency order, top to bottom**: a row comes after every row it needs, so reading down is the order the
+  parts build on each other. Usual order: database, kernel contracts, an area's `_Shared`, the pages and jobs
+  that use them, specs and docs, hand-overs to other items.
+- **A diagram** when three or more places change: the item on top, then the rows as a chain in the same order,
+  without numbers or `needs` (those live in the table only); an arrow joins a row to the next one when the next
+  needs it, rows that do not need each other sit on consecutive lines without an arrow between them. One
+  direction, no star around the item, about 14 lines of 80 columns.
 - **Own slice only**: when nothing outside the slice changes, one line, `Own slice only: <what it adds>`.
 - **Keep it true**: the architect writes it when designing; the developer edits it in the same PR when the PR
   touches something not listed; the scrum master may draft it; the reviewer compares it with the PR's diff and
-  flags a touched feature or shared part that is missing or has no *Why*.
+  flags a touched feature or shared part that is missing, has no *Why*, or sits above a row it needs.
 - Differs from *How it works* (what happens at runtime) and *Design* (files and classes): this says what else
   moves and why.
 
@@ -305,18 +311,22 @@ Example:
 ```
  THIS ITEM   customer cancels a booking
    |
-   +--> Reminders       change   cancelled bookings no longer get a reminder
-   +--> Booking shared  add      a "cancelled by" reason both slices read
-   +--> Database        add      one column for that reason
-   +--> Specs           change   the booking rules say who may cancel
+   v
+ Database         add     one column for that reason
+   v
+ Booking shared   add     a "cancelled by" reason both slices read
+   v
+ Reminders        change  cancelled bookings no longer get a reminder
+   v
+ Specs            change  the booking rules say who may cancel
 ```
 
-| Where | Change | What | Why |
-|---|---|---|---|
-| Reminders | change | Skips a booking that was cancelled | A reminder for a cancelled booking is wrong |
-| Booking shared | add | A "cancelled by" reason | Both slices need the same meaning |
-| Database | add | One column for the reason | It must survive a restart |
-| Specs | change | The booking rules say who may cancel | The spec stays the truth |
+| # | Where | Change | What | Why | Needs |
+|---|---|---|---|---|---|
+| 1 | Database | add | One column for the reason | It must survive a restart | — |
+| 2 | Booking shared | add | A "cancelled by" reason | Both slices need the same meaning | 1 |
+| 3 | Reminders | change | Skips a booking that was cancelled | A reminder for a cancelled booking is wrong | 2 |
+| 4 | Specs | change | The booking rules say who may cancel | The spec stays the truth | 2, 3 |
 
 ## Sections
 

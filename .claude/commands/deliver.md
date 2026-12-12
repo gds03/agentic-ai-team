@@ -60,7 +60,10 @@ subagent with the Agent tool, passing the item file path and the previous step's
    if it is still running, wait with `gh pr checks <pr> --watch` in the background). A push cancels the
    run in progress, so an earlier or cancelled run does not count. Do not run the tests locally instead.
    If CI fails, send the failure to the **developer**, then back through **reviewer** (max 2 rounds); if
-   CI cannot run or report, leave the item open and tell the product owner.
+   CI cannot run or report (no check runs on the PR's latest commit), do not hold the item for that: an item
+   stays in QA only when it needs an answer from the product owner. If review and QA passed and nothing waits on them,
+   set it `done`, log that CI did not report, and say so in the report. A test that is red on `main` as well is not
+   a reason to hold the item; file it as its own `type: bug` item.
    For `light` and `skip`, set `status: done`, append a *Log* line `scrum-master: QA <tier>,
    <evidence per criterion>`, and say in the report that no QA agent ran.
    Developer and QA run only the tests for the item's `qa_scope`, by the commands of *Test scope* (slow tests

@@ -156,6 +156,9 @@ The product owner only has to say "continue" when the limit resets.
   criterion is covered.
 - **Definition of done**: code builds, all tests pass, reviewer approved, every
   acceptance criterion verified at the item's QA tier, docs/specs updated if behaviour changed, item status `done`.
+  An item waits in `in-qa` only for an answer from the product owner. If CI has not reported on the PR, or is red
+  only on tests that also fail on `main`, the item is still set `done` with that logged and reported (a failure
+  on `main` becomes its own bug item); merging stays the product owner's call.
 - **Code comments**: keep them lean. `<remarks>` and `<exception>` are welcome when they state behaviour a caller
   needs (which result for which input, when it throws); a comment on anything else is only for a *why* the code
   cannot show. `<summary>` stays minimal: one short line, only when the name does not already say it, none on

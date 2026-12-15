@@ -223,6 +223,15 @@ The product owner only has to say "continue" when the limit resets.
   A single path in a sentence is fine
   as inline code. Apply it to new work and to sections you touch anyway; do not backfill untouched
   files.
+- **Db class names** (so the name says how a class touches the database): a class that uses the database
+  context directly is named for what it does: `<Thing>DbReader` when it only reads, `<Thing>DbWriter` when it
+  only writes, `<Thing>Db` when it does both (never split just to avoid `Db`). Not `Lookup`, `Directory`,
+  `Loader`, `Counter`, `List`, `Store`, `Recorder` or a bare plural (`RecentReplies`). Methods say the same:
+  `ReadAsync`, `FindAsync` (one row or none), `ExistsAsync` (a yes/no) on a reader, `WriteAsync` or `SaveAsync`
+  on a writer; not `RepliedLatelyAsync` or `GetAsync`. A shared interface follows its class (`IShopPlanDbReader`).
+  Exempt: handlers (`<UseCase>Handler`), and classes that only combine other classes without the context
+  (`BookingOfferReader` stays `Reader`). Apply it to new code and code you touch anyway; once the stack exists, an
+  architecture test enforces it and the reviewer flags a miss.
 - **Background job folders**: a use case that runs on its own (it has a background service or scheduled worker) is
   one slice in `Features/<Area>/<UseCase>AutoManagement/`, with its tests mirrored. Only the folder (and so the
   namespace) carries the suffix; the files inside keep the use case's name:
